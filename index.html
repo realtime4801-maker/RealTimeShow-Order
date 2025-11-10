@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealTime - Pendaftaran</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font 'Jura' dari Google Fonts untuk nuansa futuristik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Mengatur font kustom */
+        body {
+            font-family: 'Jura', sans-serif;
+        }
+
+        /* Animasi Latar Belakang Bintang Jatuh (Parallax)
+         Ini adalah kunci untuk membuat website terasa "hidup"
+        */
+        @keyframes move-stars {
+            from { background-position: 0 0; }
+            to { background-position: 0 10000px; }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: black url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><g fill="white"><circle r="1" cx="20%" cy="20%"/><circle r="1" cx="50%" cy="70%"/><circle r="1" cx="80%" cy="30%"/><circle r="1" cx="10%" cy="50%"/><circle r="1" cx="90%" cy="60%"/><circle r="1" cx="40%" cy="90%"/><circle r="1" cx="70%" cy="10%"/></g></svg>') repeat top center;
+            z-index: -3;
+            animation: move-stars 150s linear infinite;
+        }
+
+        .stars-medium {
+            background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><g fill="white"><circle r="2" cx="15%" cy="35%"/><circle r="2" cx="55%" cy="85%"/><circle r="2" cx="85%" cy="45%"/><circle r="2" cx="5%" cy="65%"/><circle r="2" cx="95%" cy="75%"/><circle r="2" cx="45%" cy="5%"/><circle r="2" cx="75%" cy="25%"/></g></svg>') repeat top center;
+            z-index: -2;
+            animation: move-stars 100s linear infinite;
+        }
+
+        .stars-large {
+            background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><g fill="white"><circle r="3" cx="10%" cy="30%"/><circle r="3" cx="60%" cy="80%"/><circle r="3" cx="90%" cy="40%"/><circle r="3" cx="0%" cy="70%"/><circle r="3" cx="100%" cy="80%"/><circle r="3" cx="50%" cy="10%"/><circle r="3" cx="80%" cy="20%"/></g></svg>') repeat top center;
+            z-index: -1;
+            animation: move-stars 50s linear infinite;
+        }
+
+        /* Efek glassmorphism untuk card */
+        .glass-card {
+            background: rgba(30, 30, 45, 0.5); /* Warna dasar semi-transparan */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(173, 216, 230, 0.3); /* Border tipis warna nebula */
+            box-shadow: 0 8px 32px 0 rgba(128, 0, 128, 0.37); /* Bayangan ungu */
+        }
+
+        /* Efek glow untuk tombol */
+        .btn-glow {
+            box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff, 0 0 20px #0ff;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen overflow-x-hidden">
+    <!-- Latar Belakang Bintang Bergerak -->
+    <div class="stars"></div>
+    <div class="stars-medium"></div>
+    <div class="stars-large"></div>
+
+    <!-- Container Utama -->
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+
+        <!-- ===== HALAMAN 1: REGISTRASI ===== -->
+        <div id="page1" class="w-full max-w-md">
+            <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                <h1 class="text-3xl font-bold text-center mb-2 text-cyan-300">REALTIME</h1>
+                <p class="text-center text-gray-300 mb-6">Registrasi Akun Luar Angkasa Anda</p>
+                
+                <form id="registrationForm" class="space-y-4">
+                    <div>
+                        <label for="namaPanggilan" class="block text-sm font-medium text-gray-200">Nama Panggilan</label>
+                        <input type="text" id="namaPanggilan" name="namaPanggilan" required
+                               class="w-full p-3 mt-1 bg-gray-800/50 border border-purple-500 rounded-lg text-white focus:ring-cyan-400 focus:border-cyan-400 focus:bg-gray-800 transition">
+                    </div>
+                    <div>
+                        <label for="nomerHp" class="block text-sm font-medium text-gray-200">Nomer HP</label>
+                        <input type="tel" id="nomerHp" name="nomerHp" required
+                               class="w-full p-3 mt-1 bg-gray-800/50 border border-purple-500 rounded-lg text-white focus:ring-cyan-400 focus:border-cyan-400 focus:bg-gray-800 transition">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-200">Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full p-3 mt-1 bg-gray-800/50 border border-purple-500 rounded-lg text-white focus:ring-cyan-400 focus:border-cyan-400 focus:bg-gray-800 transition">
+                    </div>
+                    <button type="submit"
+                            class="w-full p-3 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-500 transition-all duration-300 shadow-lg shadow-purple-500/50 hover:shadow-purple-400/50">
+                        Lanjut ke Pembayaran
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN 2: PEMBAYARAN ===== -->
+        <div id="page2" class="w-full max-w-lg hidden">
+            <div class="glass-card rounded-2xl p-8 shadow-2xl relative">
+                
+                <!-- Tombol Kembali -->
+                <button onclick="goToPage(1)" class="absolute top-4 left-5 text-cyan-300 hover:text-cyan-100 text-sm">
+                    &larr; Kembali ke Registrasi
+                </button>
+
+                <h1 class="text-3xl font-bold text-center mb-6 pt-8 text-cyan-300">Pilih Pesanan Anda</h1>
+                
+                <div class="space-y-5">
+                    <!-- Tombol 1: Order Show -->
+                    <a id="btnOrderShow" href="https://docs.google.com/forms/d/1UsB-uZWr1U8P0PvUHCjwaoV-Dvo4b6btRtEqaZAo1ac/viewform" target="_blank"
+                       onclick="handleOrderShowClick()"
+                       class="block w-full p-4 bg-cyan-600 text-white text-center font-bold rounded-lg hover:bg-cyan-500 transition-all duration-300 shadow-lg shadow-cyan-500/50 hover:shadow-cyan-400/50">
+                        Order Show
+                        <span class="block text-xs font-normal opacity-80">(Klik Jika Mengorder Show)</span>
+                    </a>
+
+                    <!-- Tombol 2: Order Membership -->
+                    <a id="btnOrderMembership" href="https://docs.google.com/forms/d/1U7zODYl8hrb9d4OleK9_mptU8ihfNlUCYrbkPyoE0Wk/viewform" target="_blank"
+                       onclick="handleOrderMembershipClick()"
+                       class="block w-full p-4 bg-pink-600 text-white text-center font-bold rounded-lg hover:bg-pink-500 transition-all duration-300 shadow-lg shadow-pink-500/50 hover:shadow-pink-400/50">
+                        Order Membership
+                        <span class="block text-xs font-normal opacity-80">(Klik Jika Ingin Mengorder Membership)</span>
+                    </a>
+
+                    <!-- Opsi Tersembunyi untuk Order Show -->
+                    <div id="showOptions" class="hidden pt-4 space-y-4 border-t border-purple-500/50">
+                        <h3 class="text-lg font-semibold text-center text-gray-200">Pilih Paket Show Anda:</h3>
+                        <div class="flex flex-col sm:flex-row justify-center sm:space-x-4 space-y-2 sm:space-y-0">
+                            <label class="flex items-center space-x-2 p-3 bg-gray-800/50 rounded-lg border border-transparent hover:border-cyan-500 cursor-pointer">
+                                <input type="radio" name="paket" value="Paket 1" class="text-cyan-400 focus:ring-cyan-500" onchange="checkPaket()">
+                                <span>Paket 1</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-3 bg-gray-800/50 rounded-lg border border-transparent hover:border-cyan-500 cursor-pointer">
+                                <input type="radio" name="paket" value="Paket 2" class="text-cyan-400 focus:ring-cyan-500" onchange="checkPaket()">
+                                <span>Paket 2</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-3 bg-gray-800/50 rounded-lg border border-transparent hover:border-cyan-500 cursor-pointer">
+                                <input type="radio" name="paket" value="Paket 3" class="text-cyan-400 focus:ring-cyan-500" onchange="checkPaket()">
+                                <span>Paket 3</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Input Nama Show (tersembunyi) -->
+                        <div id="showNameInputContainer" class="hidden">
+                            <label for="showNameInput" class="block text-sm font-medium text-gray-200">Nama Show</label>
+                            <input type="text" id="showNameInput" name="showNameInput"
+                                   placeholder="Tulis nama show yang diorder..."
+                                   class="w-full p-3 mt-1 bg-gray-800/50 border border-purple-500 rounded-lg text-white focus:ring-cyan-400 focus:border-cyan-400 focus:bg-gray-800 transition">
+                        </div>
+                    </div>
+
+                    <!-- Tombol 3: Konfirmasi Pembayaran -->
+                    <div class="pt-4 text-center">
+                        <button id="btnConfirm" onclick="handleConfirm()"
+                                class="p-3 px-6 bg-gray-600 text-white font-bold rounded-lg transition-all duration-300 cursor-not-allowed opacity-50 text-sm"
+                                disabled>
+                            Klik Untuk Konfirmasi Pembayaran
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN 3: SELESAI ===== -->
+        <div id="page3" class="w-full max-w-md hidden">
+            <div class="glass-card rounded-2xl p-8 shadow-2xl text-center">
+                <h1 class="text-3xl font-bold mb-4 text-cyan-300">Terima Kasih!</h1>
+                <p class="text-gray-200 mb-6">Anda akan dialihkan ke WhatsApp untuk konfirmasi. Jika tidak, silakan cek tab baru Anda.</p>
+                <button onclick="goToPage(1); resetForm();"
+                        class="p-3 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-500 transition-all duration-300 shadow-lg shadow-purple-500/50">
+                    Lakukan Pendaftaran Baru
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol WhatsApp Global -->
+    <a href="https://wa.me/6288809048431" target="_blank"
+       class="fixed bottom-5 right-5 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-400 transition-all duration-300 z-50">
+        <!-- Ikon WhatsApp SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.626-2.957 6.584-6.591 6.584zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.133.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34C6.13 6.303 6.021 6.3 5.913 6.3c-.133 0-.315.05-.445.347-.133.295-.513.985-.513 2.008 0 1.023.525 2.339 6.0 2.67.072.03.138.048.198.048.232 0 .696-.099.985-.693.287-.59.287-1.093.197-1.225-.09-.132-.197-.216-.394-.308z"/>
+        </svg>
+    </a>
+
+    <script>
+        // === State Management ===
+        // Menyimpan data registrasi sementara
+        let registrationData = {
+            namaPanggilan: "",
+            nomerHp: "",
+            email: ""
+        };
+
+        // Menyimpan data pesanan
+        let orderType = null; // 'show' atau 'membership'
+
+        // === DOM Elements ===
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const page3 = document.getElementById('page3');
+
+        const registrationForm = document.getElementById('registrationForm');
+        
+        const btnOrderShow = document.getElementById('btnOrderShow');
+        const btnOrderMembership = document.getElementById('btnOrderMembership');
+        const showOptions = document.getElementById('showOptions');
+        const showNameInputContainer = document.getElementById('showNameInputContainer');
+        const showNameInput = document.getElementById('showNameInput');
+        const btnConfirm = document.getElementById('btnConfirm');
+
+        // === Navigation ===
+        function goToPage(pageNum) {
+            page1.classList.add('hidden');
+            page2.classList.add('hidden');
+            page3.classList.add('hidden');
+
+            if (pageNum === 1) {
+                page1.classList.remove('hidden');
+            } else if (pageNum === 2) {
+                page2.classList.remove('hidden');
+            } else if (pageNum === 3) {
+                page3.classList.remove('hidden');
+            }
+        }
+
+        // === Halaman 1 Logic ===
+        registrationForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah form submit
+            
+            // Simpan data
+            registrationData.namaPanggilan = document.getElementById('namaPanggilan').value;
+            registrationData.nomerHp = document.getElementById('nomerHp').value;
+            registrationData.email = document.getElementById('email').value;
+            
+            // Pindah halaman
+            goToPage(2);
+        });
+
+        // === Halaman 2 Logic ===
+        
+        // Saat tombol "Order Show" diklik
+        function handleOrderShowClick() {
+            orderType = 'show';
+            showOptions.classList.remove('hidden'); // Tampilkan pilihan paket
+            
+            // Nonaktifkan tombol lain agar fokus
+            btnOrderMembership.classList.add('opacity-50', 'pointer-events-none');
+            
+            // Aktifkan tombol konfirmasi
+            enableConfirmationButton();
+        }
+
+        // Saat tombol "Order Membership" diklik
+        function handleOrderMembershipClick() {
+            orderType = 'membership';
+            showOptions.classList.add('hidden'); // Sembunyikan pilihan paket jika terbuka
+            
+            // Nonaktifkan tombol lain
+            btnOrderShow.classList.add('opacity-50', 'pointer-events-none');
+            
+            // Aktifkan tombol konfirmasi
+            enableConfirmationButton();
+        }
+        
+        // Cek Pilihan Paket Radio Button
+        function checkPaket() {
+            const selectedPaket = document.querySelector('input[name="paket"]:checked');
+            if (selectedPaket && selectedPaket.value === 'Paket 1') {
+                showNameInputContainer.classList.remove('hidden');
+            } else {
+                showNameInputContainer.classList.add('hidden');
+            }
+        }
+
+        // Mengaktifkan Tombol Konfirmasi (Tombol 3)
+        function enableConfirmationButton() {
+            btnConfirm.disabled = false;
+            btnConfirm.classList.remove('bg-gray-600', 'cursor-not-allowed', 'opacity-50');
+            btnConfirm.classList.add('bg-green-500', 'hover:bg-green-400', 'cursor-pointer', 'btn-glow'); // Efek glow hijau
+        }
+
+        // Saat Tombol Konfirmasi (Tombol 3) diklik
+        function handleConfirm() {
+            // 1. Siapkan pesan WhatsApp
+            let message = "Halo Admin RealTime, saya ingin konfirmasi pesanan:\n\n";
+            
+            message += "--- DATA REGISTRASI ---\n";
+            message += `Nama Panggilan: ${registrationData.namaPanggilan}\n`;
+            message += `Nomer HP: ${registrationData.nomerHp}\n`;
+            message += `Email: ${registrationData.email}\n\n`;
+            
+            message += "--- DETAIL PESANAN ---\n";
+            if (orderType === 'show') {
+                const selectedPaket = document.querySelector('input[name="paket"]:checked');
+                
+                message += "Jenis Pesanan: Order Show\n";
+                if (selectedPaket) {
+                    message += `Paket: ${selectedPaket.value}\n`;
+                    if (selectedPaket.value === 'Paket 1') {
+                        message += `Nama Show: ${showNameInput.value || 'BELUM DIISI'}\n`;
+                    }
+                } else {
+                    message += "Paket: Belum dipilih\n";
+                }
+            } else if (orderType === 'membership') {
+                message += "Jenis Pesanan: Order Membership\n";
+                message += "(Detail telah diisi melalui Google Form)\n";
+            }
+
+            // 2. Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(message);
+            const waLink = `https://wa.me/6288809048431?text=${encodedMessage}`;
+            
+            // 3. Buka link WhatsApp di tab baru
+            window.open(waLink, '_blank');
+            
+            // 4. Pindah ke halaman 3 (Selesai)
+            goToPage(3);
+        }
+
+        // === Reset Form Logic ===
+        function resetForm() {
+            // Reset data
+            registrationData = { namaPanggilan: "", nomerHp: "", email: "" };
+            orderType = null;
+            
+            // Reset Halaman 1
+            registrationForm.reset();
+            
+            // Reset Halaman 2
+            btnOrderShow.classList.remove('opacity-50', 'pointer-events-none');
+            btnOrderMembership.classList.remove('opacity-50', 'pointer-events-none');
+            
+            showOptions.classList.add('hidden');
+            showNameInputContainer.classList.add('hidden');
+            showNameInput.value = '';
+            
+            const radios = document.querySelectorAll('input[name="paket"]');
+            radios.forEach(radio => radio.checked = false);
+            
+            btnConfirm.disabled = true;
+            btnConfirm.classList.add('bg-gray-600', 'cursor-not-allowed', 'opacity-50');
+            btnConfirm.classList.remove('bg-green-500', 'hover:bg-green-400', 'cursor-pointer', 'btn-glow');
+        }
+
+        // Mulai di Halaman 1
+        goToPage(1);
+
+    </script>
+
+</body>
+</html>
